@@ -1,0 +1,21 @@
+{
+  "name": "world-in-one-day-3-dec-2026",
+  "version": "1.0.0",
+  "description": "The World in One Day — Thursday 3 December 2026 news poster",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wellinprojxk-blip/world-in-one-day-3-dec-2026.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/wellinprojxk-blip/world-in-one-day-3-dec-2026/issues"
+  },
+  "homepage": "https://github.com/wellinprojxk-blip/world-in-one-day-3-dec-2026#readme",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 3 December 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --navy:#0d1530; --navy2:#111c3d; --panel:#162147; --line:#2b3763;
+    --amber:#f6b544; --red:#e8402f; --white:#f7f4ea; --muted:#9aa7c9;
+    --green:#3ecf8e; --blue:#5aa9e6;
+  }
+  html,body{ width:1024px; height:1024px; overflow:hidden; background:var(--navy); }
+  body{
+    font-family:"Helvetica Neue",Arial,"DejaVu Sans",sans-serif;
+    color:var(--white); position:relative;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #1b2854 0%, #0d1530 60%),
+      var(--navy);
+    padding:0 16px;
+    display:flex; flex-direction:column;
+  }
+  .serif{ font-family:Georgia,"Times New Roman","DejaVu Serif",serif; }
+
+  /* ---------- HEADER ---------- */
+  header{ padding:10px 8px 8px; border-bottom:3px solid var(--amber); position:relative; }
+  .kicker-top{ display:flex; align-items:center; gap:10px; }
+  .kicker-top .dot{ width:8px;height:8px;background:var(--red);border-radius:50%; }
+  .kicker-top h1{
+    font-size:12px; letter-spacing:5px; color:var(--amber); font-weight:700;
+  }
+  .kicker-top .ed{ margin-left:auto; font-size:8px; letter-spacing:2px; color:var(--muted); }
+  .dateline{
+    font-size:45px; line-height:1.02; letter-spacing:-1.2px; margin-top:2px; font-weight:700;
+    color:#fff; white-space:nowrap;
+  }
+  .dateline em{ font-style:italic; color:var(--amber); }
+  .ticker{
+    margin-top:5px; font-size:8.2px; letter-spacing:1.15px; color:#cdd6ee;
+    white-space:nowrap; overflow:hidden;
+  }
+  .ticker b{ color:var(--amber); font-weight:700; }
+
+  /* ---------- NUMBERS ---------- */
+  .numbers{
+    display:grid; grid-template-columns:repeat(6,1fr);
+    border-bottom:1px solid var(--line); background:rgba(255,255,255,.02);
+  }
+  .num{ padding:7px 9px 8px; border-right:1px solid var(--line); }
+  .num:last-child{ border-right:0; }
+  .num .n{ font-size:25px; font-weight:800; letter-spacing:-.8px; color:var(--amber); line-height:1; }
+  .num .n small{ font-size:12px; letter-spacing:0; }
+  .num .l{ margin-top:4px; font-size:6.6px; line-height:1.32; letter-spacing:.5px; color:#c2cce7; text-transform:uppercase; }
+
+  /* ---------- PANELS ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(15,1fr);
+    gap:7px; margin-top:8px;
+  }
+  .panel{
+    position:relative; background:linear-gradient(160deg,#17224a,#111a38);
+    border:1px solid #2a3661; border-radius:4px; overflow:hidden;
+    display:flex; padding:0;
+  }
+  .panel.large{ grid-column:span 5; height:187px; }
+  .panel.small{ grid-column:span 3; height:128px; }
+  .art{ flex:0 0 auto; position:relative; overflow:hidden; border-right:1px solid #24305a;
+        display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(170deg,#101c3c,#0a1226 65%,#0e1830); }
+  .art:after{ content:''; position:absolute; inset:0; pointer-events:none;
+        background:radial-gradient(60% 50% at 50% 45%,rgba(246,181,68,.06),transparent 70%); }
+  .large .art{ width:124px; }
+  .small .art{ width:56px; }
+  .art svg{ width:100%; height:auto; display:block; position:relative; z-index:1; }
+  .large .art svg{ height:100%; }
+  .txt{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; padding:5px 6px; }
+  .large .txt{ padding:8px 10px 7px 10px; }
+  .phead{ display:flex; align-items:flex-start; gap:4px; }
+  .panel .kick{
+    font-size:5.6px; letter-spacing:.35px; color:var(--amber); font-weight:700;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 auto; padding-top:2px;
+  }
+  .large .kick{ font-size:7.7px; letter-spacing:.8px; }
+  .badge{
+    flex:0 0 auto; background:var(--red); color:#fff; font-weight:800;
+    font-size:6px; letter-spacing:.3px; padding:2px 3.5px; border-radius:2px;
+    white-space:nowrap; line-height:1;
+  }
+  .large .badge{ font-size:8.6px; padding:3.5px 6px; letter-spacing:.4px; }
+  .panel h3{
+    font-family:Georgia,"Times New Roman",serif; font-weight:700;
+    font-size:9.5px; line-height:1.12; letter-spacing:-.1px; margin-top:2px;
+    color:#fff;
+  }
+  .large h3{ font-size:16.5px; line-height:1.07; letter-spacing:-.4px; margin-top:4px; }
+  .panel .body{
+    font-size:6.3px; line-height:1.28; color:#c9d3ec; margin-top:2.5px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .large .body{ font-size:8.8px; line-height:1.3; margin-top:4px; -webkit-line-clamp:2; }
+  .why{
+    margin-top:auto; padding-top:4px; border-top:1px solid #263156; font-size:6.05px; line-height:1.26; color:#e2e8f8;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .why b{ color:var(--amber); font-weight:800; letter-spacing:.35px; font-size:5.5px; }
+  .large .why{ font-size:7.9px; line-height:1.3; -webkit-line-clamp:2; padding-top:4px; }
+  .large .why b{ font-size:6.6px; letter-spacing:.6px; }
+  .meta{ display:flex; align-items:center; gap:4px; margin-top:4px; }
+  .src{
+    font-size:5.3px; letter-spacing:.45px; color:#8b99bd; text-transform:uppercase;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 1 auto;
+  }
+  .large .src{ font-size:6.6px; letter-spacing:.5px; }
+  .pill{
+    flex:0 0 auto; font-size:5px; font-weight:800; letter-spacing:.55px; padding:1.6px 3.2px;
+    border-radius:2px; line-height:1; white-space:nowrap;
+  }
+  .large .pill{ font-size:6px; padding:2.4px 4px; }
+  .confirmed{ background:var(--green); color:#052015; }
+  .official{ background:#233056; color:#dfe6f7; border:1px solid #3d4c7d; }
+  .reported{ background:var(--blue); color:#04202f; }
+  .claim{ background:#6b4a86; color:#fff; }
+  .today{ background:var(--amber); color:#2a1a00; }
+
+  /* ---------- LOWER ---------- */
+  .lower{ display:grid; grid-template-columns:344px 1fr; gap:9px; margin-top:8px; height:292px; }
+  .card{ background:linear-gradient(160deg,#141f43,#0f1834); border:1px solid #2a3661; border-radius:3px; padding:8px 9px; position:relative; overflow:hidden; }
+  .cardhead{ display:flex; align-items:baseline; gap:6px; border-bottom:1px solid #2c3a68; padding-bottom:4px; }
+  .cardhead h2{ font-size:8px; letter-spacing:1.7px; color:var(--amber); font-weight:800; }
+  .cardhead span{ font-size:6px; color:#8b99bd; letter-spacing:.9px; margin-left:auto; }
+  .mapwrap{ margin-top:3px; position:relative; }
+  .mapwrap svg{ width:100%; display:block; }
+  .mapkey{ margin-top:5px; display:flex; align-items:center; gap:5px; font-size:5.3px; letter-spacing:.7px; color:#8b99bd; }
+  .mapkey .pin{ width:5px; height:5px; border-radius:50%; background:var(--amber); display:inline-block; }
+
+  .also{ columns:2; column-gap:10px; margin-top:1px; }
+  .aitem{ break-inside:avoid; padding:5.4px 0 5.6px; border-bottom:1px solid #1e2949; }
+  .aitem .row{ display:flex; align-items:baseline; gap:3px; white-space:nowrap; overflow:hidden; }
+  .aitem .k{ font-size:5.6px; font-weight:800; letter-spacing:.4px; color:var(--amber); flex:0 0 auto; }
+  .aitem .h{ font-size:6.8px; line-height:1.15; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .aitem .s{ font-size:5px; letter-spacing:.4px; color:#8492b6; display:block; margin-top:1.5px; }
+  .aitem .cl{ color:#d8a8f0; }
+
+  /* timeline */
+  .timeline{ margin-top:8px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); display:grid; grid-template-columns:repeat(6,1fr); padding:5px 0; }
+  .tl{ padding:0 7px; border-right:1px solid #202b4e; }
+  .tl:last-child{ border-right:0; }
+  .tl .t{ font-size:7.2px; font-weight:800; color:var(--amber); letter-spacing:.7px; }
+  .tl .d{ font-size:6.2px; line-height:1.22; color:#c9d3ec; margin-top:1.5px; }
+
+  /* excluded */
+  .excluded{ margin-top:7px; display:flex; gap:8px; align-items:baseline; background:rgba(232,64,47,.07); border-left:3px solid var(--red); padding:4px 8px; }
+  .excluded .lab{ font-size:6.4px; font-weight:800; letter-spacing:1.1px; color:#ff8f82; white-space:nowrap; }
+  .excluded .lst{ font-size:6.2px; color:#b9c4e0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* footer */
+  footer{ margin-top:auto; padding:7px 8px 9px; border-top:1px solid var(--line); }
+  .fnote{ font-size:6.15px; color:#a7b3d3; line-height:1.3; }
+  .legend{ display:flex; gap:12px; margin-top:5px; align-items:center; flex-wrap:nowrap; }
+  .legend .li{ display:flex; align-items:center; gap:4px; font-size:5.5px; color:#c3cde7; letter-spacing:.35px; white-space:nowrap; }
+  .legend .sw{ width:7px;height:7px;border-radius:1px; display:inline-block; }
+  .legend .right{ margin-left:auto; font-size:6px; letter-spacing:1.3px; color:var(--amber); font-weight:800; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker-top">
+    <span class="dot"></span>
+    <h1>THE WORLD IN ONE DAY</h1>
+    <span class="ed">EDITION 03.12.2026 &nbsp;·&nbsp; 29 STORIES</span>
+  </div>
+  <div class="dateline serif">Thursday 3 December 2026</div>
+  <div class="ticker" id="ticker"></div>
+</header>
+
+<section class="numbers" id="numbers"></section>
+
+<main class="grid" id="grid"></main>
+
+<section class="lower">
+  <div class="card">
+    <div class="cardhead"><h2>THE DAY ON THE MAP</h2><span>13 FEATURED STORIES</span></div>
+    <div class="mapwrap" id="map"></div>
+    <div class="mapkey"><span class="pin"></span>PIN = FEATURED STORY NUMBER &nbsp;·&nbsp; EQUIRECTANGULAR</div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><h2>ALSO ON THURSDAY 3 DECEMBER</h2><span>16 MORE STORIES</span></div>
+    <div class="also" id="also"></div>
+    <div class="mapkey" style="margin-top:2px">● CLAIM = single-source, unverified &nbsp;·&nbsp; OFFICIAL = agency or data release</div>
+  </div>
+</section>
+
+<section class="timeline" id="timeline"></section>
+
+<section class="excluded">
+  <span class="lab">EXCLUDED · NOT 3 DEC</span>
+  <span class="lst">2 Dec Kyiv embassy blast · Mauritania boat capsize · UAE quits Sudan Quad · MLB lockout · 1 Dec Estonia border closure · India lower-house vote (1 Dec — today's news is the upper-house vote)</span>
+</section>
+
+<footer>
+  <div class="fnote">All 29 stories occurred or broke on Thursday 3 December 2026 (any time zone). Illustrations are drawn editorial artwork.</div>
+  <div class="legend">
+    <span class="li"><span class="sw" style="background:var(--green)"></span>CONFIRMED 2+ outlets</span>
+    <span class="li"><span class="sw" style="background:#233056;border:1px solid #3d4c7d"></span>OFFICIAL agency/data</span>
+    <span class="li"><span class="sw" style="background:var(--blue)"></span>REPORTED aid/local tally</span>
+    <span class="li"><span class="sw" style="background:#6b4a86"></span>CLAIM unverified</span>
+    <span class="right">THE WORLD IN ONE DAY · 03.12.2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---------------- artwork ---------------- */
+const P = { n:'#0a1226', p:'#1b2850', p2:'#243463', a:'#f6b544', r:'#e8402f', w:'#f7f4ea', m:'#8895bb' };
+const svg = (inner) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+
+const ART = [
+// 1 mall under drone attack
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<circle cx="18" cy="20" r="7" fill="#f6b544" opacity=".18"/>
+<path d="M6 46 L94 46 L90 52 L10 52 Z" fill="${P.a}"/>
+<rect x="12" y="52" width="76" height="38" fill="${P.p}"/>
+<rect x="12" y="52" width="76" height="6" fill="${P.p2}"/>
+<g fill="#0a1226"><rect x="18" y="64" width="11" height="10"/><rect x="33" y="64" width="11" height="10"/><rect x="48" y="64" width="11" height="10"/><rect x="63" y="64" width="11" height="10"/><rect x="78" y="64" width="8" height="10"/></g>
+<rect x="16" y="78" width="30" height="4" fill="#0a1226"/>
+<circle cx="26" cy="84" r="6" fill="${P.r}"/><text x="26" y="87" text-anchor="middle" font-family="Arial" font-size="8" font-weight="bold" fill="#fff">M</text>
+<g fill="#5b6584" opacity=".95"><circle cx="66" cy="40" r="8"/><circle cx="76" cy="32" r="10"/><circle cx="86" cy="22" r="7"/></g>
+<path d="M70 52 L74 62 L66 52 Z" fill="${P.r}"/><path d="M74 52 L78 59 L70 52 Z" fill="${P.a}"/>
+<g stroke="${P.r}" stroke-width="1.6"><path d="M86 62 L78 71"/><path d="M78 62 L86 71"/></g>`),
+// 2 heat record
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<circle cx="72" cy="26" r="12" fill="${P.a}" opacity=".22"/><circle cx="72" cy="26" r="7" fill="${P.a}"/>
+<g stroke="${P.m}" stroke-width=".7" opacity=".5"><path d="M8 30 H92"/><path d="M8 50 H92"/><path d="M8 70 H92"/></g>
+<g fill="${P.a}"><rect x="12" y="66" width="11" height="22"/><rect x="28" y="58" width="11" height="30"/><rect x="44" y="50" width="11" height="38"/><rect x="60" y="38" width="11" height="50"/></g>
+<rect x="76" y="22" width="12" height="66" fill="${P.r}"/>
+<path d="M8 88 H92" stroke="${P.w}" stroke-width="1"/>
+<path d="M14 62 L32 54 L48 46 L64 33 L80 18" stroke="${P.w}" stroke-width="1.8" fill="none"/>
+<circle cx="80" cy="18" r="3" fill="${P.r}"/>
+<text x="84" y="14" font-family="Arial" font-size="8" font-weight="bold" fill="${P.r}">+2</text>`),
+// 3 parliament hemicycle
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<g fill="none" stroke="${P.p2}" stroke-width="1.4"><path d="M12 84 A38 38 0 0 1 88 84"/><path d="M20 84 A30 30 0 0 1 80 84"/><path d="M28 84 A22 22 0 0 1 72 84"/><path d="M36 84 A14 14 0 0 1 64 84"/></g>
+<g fill="${P.a}"><circle cx="24" cy="66" r="2.6"/><circle cx="33" cy="60" r="2.6"/><circle cx="43" cy="57" r="2.6"/><circle cx="53" cy="57" r="2.6"/><circle cx="63" cy="60" r="2.6"/><circle cx="72" cy="66" r="2.6"/></g>
+<g fill="${P.w}"><circle cx="30" cy="74" r="2.6"/><circle cx="40" cy="70" r="2.6"/><circle cx="50" cy="68" r="2.6"/><circle cx="60" cy="70" r="2.6"/><circle cx="70" cy="74" r="2.6"/><circle cx="80" cy="80" r="2.6"/></g>
+<g fill="${P.r}"><circle cx="40" cy="82" r="2.6"/><circle cx="50" cy="80" r="2.6"/><circle cx="60" cy="82" r="2.6"/></g>
+<rect x="46" y="84" width="8" height="10" fill="${P.p2}"/>
+<path d="M8 94 H92" stroke="${P.a}" stroke-width="2"/>`),
+// 4 claims falling
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<g stroke="${P.p2}" stroke-width="1"><path d="M12 12 V88 H90"/></g>
+<g fill="${P.p}" opacity=".9"><rect x="18" y="66" width="9" height="22"/><rect x="32" y="56" width="9" height="32"/><rect x="46" y="62" width="9" height="26"/><rect x="60" y="46" width="9" height="42"/><rect x="74" y="52" width="9" height="36"/></g>
+<path d="M16 40 L30 34 L44 44 L58 30 L72 24 L88 58" stroke="${P.r}" stroke-width="2.4" fill="none"/>
+<circle cx="88" cy="58" r="3.5" fill="${P.r}"/>
+<text x="20" y="26" font-family="Arial" font-size="10" font-weight="bold" fill="${P.a}">181k</text>
+<path d="M14 88 H90" stroke="${P.w}" stroke-width="1.4"/>`),
+// 5 visas / passports
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<rect x="20" y="22" width="44" height="58" rx="3" fill="${P.a}"/>
+<rect x="20" y="22" width="44" height="8" rx="3" fill="#d99a2a"/>
+<circle cx="42" cy="48" r="10" fill="none" stroke="#7a5310" stroke-width="1.6"/>
+<path d="M32 48 H52 M42 38 C47 44 47 52 42 58 M42 38 C37 44 37 52 42 58" stroke="#7a5310" stroke-width="1"/>
+<g stroke="#7a5310" stroke-width="1.2"><path d="M28 68 H56"/><path d="M28 73 H50"/></g>
+<g stroke="${P.w}" stroke-width="2.4"><path d="M68 24 V78"/><path d="M76 24 V78"/><path d="M84 24 V78"/></g>
+<path d="M64 40 L88 56 M64 56 L88 40" stroke="${P.r}" stroke-width="3.4"/>
+<circle cx="76" cy="48" r="14" fill="none" stroke="${P.r}" stroke-width="2"/>`),
+// 6 chip
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<g stroke="${P.a}" stroke-width="1.2" opacity=".7"><path d="M6 30 H26 M6 50 H26 M6 70 H26 M74 30 H94 M74 50 H94 M74 70 H94"/><path d="M30 6 V26 M50 6 V26 M70 6 V26 M30 74 V94 M50 74 V94 M70 74 V94"/></g>
+<rect x="26" y="26" width="48" height="48" rx="3" fill="${P.p2}" stroke="${P.w}" stroke-width="1.4"/>
+<rect x="36" y="36" width="28" height="28" fill="#0a1226" stroke="${P.a}" stroke-width="1.4"/>
+<g fill="${P.a}"><rect x="42" y="42" width="6" height="6"/><rect x="52" y="42" width="6" height="6"/><rect x="42" y="52" width="6" height="6"/></g>
+<path d="M52 52 L58 58" stroke="${P.r}" stroke-width="3"/>
+<circle cx="58" cy="58" r="3.4" fill="${P.r}"/>
+<text x="50" y="68" text-anchor="middle" font-family="Arial" font-size="7" font-weight="bold" fill="${P.w}">AI</text>`),
+// 7 flooded tents
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<g stroke="${P.m}" stroke-width="1" opacity=".65"><path d="M10 10 L4 22"/><path d="M26 6 L20 18"/><path d="M42 12 L36 24"/><path d="M58 6 L52 18"/><path d="M74 12 L68 24"/><path d="M90 6 L84 18"/><path d="M18 28 L12 40"/><path d="M50 30 L44 42"/><path d="M82 28 L76 40"/></g>
+<path d="M0 74 H100 V100 H0 Z" fill="#22345f"/>
+<g stroke="#4d6ea8" stroke-width="1"><path d="M6 82 H26 M32 88 H54 M60 82 H82 M72 94 H96"/></g>
+<g fill="${P.w}"><path d="M8 74 L20 50 L32 74 Z"/><path d="M30 74 L42 46 L54 74 Z"/><path d="M54 74 L66 52 L78 74 Z"/><path d="M74 74 L84 56 L94 74 Z"/></g>
+<g fill="${P.r}"><path d="M30 74 L42 46 L46 74 Z" opacity=".85"/><path d="M54 74 L66 52 L69 74 Z" opacity=".85"/></g>
+<path d="M0 72 H100" stroke="${P.a}" stroke-width="1.6"/>
+<path d="M12 60 L20 68 M44 56 L52 64" stroke="${P.n}" stroke-width="1.6"/>`),
+// 8 mountains / missing declared dead
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<circle cx="76" cy="20" r="8" fill="${P.a}" opacity=".85"/>
+<path d="M0 78 L22 44 L38 60 L54 30 L72 58 L86 42 L100 78 Z" fill="${P.p2}"/>
+<path d="M54 30 L62 42 L58 44 L54 38 L48 44 L44 42 Z" fill="${P.w}"/>
+<path d="M22 44 L29 53 L25 55 L22 51 L18 55 L15 53 Z" fill="${P.w}"/>
+<path d="M0 86 Q25 80 50 86 T100 86 V100 H0 Z" fill="#22345f"/>
+<g stroke="${P.r}" stroke-width="2.2"><path d="M42 84 V96"/><path d="M36 90 H48"/></g>
+<g stroke="#6f83b3" stroke-width="1"><path d="M10 92 H30 M62 92 H86"/></g>`),
+// 9 armoured train
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<circle cx="76" cy="22" r="9" fill="${P.a}" opacity=".25"/>
+<rect x="6" y="36" width="88" height="6" fill="${P.p2}"/>
+<g fill="${P.p}"><rect x="8" y="44" width="30" height="26" rx="2"/><rect x="40" y="40" width="30" height="30" rx="2"/><rect x="72" y="46" width="22" height="24" rx="2"/></g>
+<g fill="${P.a}"><rect x="14" y="50" width="7" height="6"/><rect x="25" y="50" width="7" height="6"/><rect x="46" y="46" width="7" height="6"/><rect x="57" y="46" width="7" height="6"/></g>
+<path d="M78 52 H88 V60 H78 Z" fill="${P.a}"/>
+<path d="M44 36 L48 26 L52 36 Z" fill="${P.r}"/><rect x="46" y="35" width="8" height="5" fill="${P.r}"/>
+<g stroke="${P.w}" stroke-width="1.6"><path d="M8 70 H96"/><path d="M8 76 H96"/></g>
+<g fill="${P.p2}"><circle cx="16" cy="76" r="4"/><circle cx="30" cy="76" r="4"/><circle cx="46" cy="76" r="4"/><circle cx="60" cy="76" r="4"/><circle cx="76" cy="76" r="4"/><circle cx="90" cy="76" r="4"/></g>
+<g fill="${P.m}" opacity=".8"><rect x="8" y="86" width="84" height="2"/><rect x="14" y="91" width="70" height="2"/></g>`),
+// 10 families fleeing
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<path d="M0 82 Q20 72 40 80 T100 76 V100 H0 Z" fill="${P.p}"/>
+<g fill="${P.w}">
+<circle cx="24" cy="34" r="5"/><path d="M19 42 H29 L32 62 H26 L24 50 L20 62 H14 Z"/>
+<circle cx="52" cy="28" r="5"/><path d="M47 36 H57 L61 58 H54 L52 44 L48 58 H42 Z"/>
+<circle cx="78" cy="36" r="5"/><path d="M73 44 H83 L86 64 H79 L77 50 L73 64 H67 Z"/>
+</g>
+<g fill="${P.a}"><rect x="28" y="44" width="9" height="7" rx="1"/><rect x="58" y="38" width="9" height="7" rx="1"/><rect x="84" y="46" width="8" height="6" rx="1"/></g>
+<g stroke="${P.r}" stroke-width="2"><path d="M10 70 H34"/><path d="M28 64 L36 70 L28 76"/></g>
+<g stroke="${P.m}" stroke-width="1" opacity=".7"><path d="M6 14 H94" stroke-dasharray="3 4"/></g>`),
+// 11 security shield
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<path d="M50 12 L82 24 V50 C82 68 68 80 50 88 C32 80 18 68 18 50 V24 Z" fill="${P.p2}" stroke="${P.a}" stroke-width="1.6"/>
+<path d="M50 22 L72 30 V50 C72 62 62 71 50 77 C38 71 28 62 28 50 V30 Z" fill="${P.r}" opacity=".22"/>
+<path d="M50 32 L56 44 L69 46 L59 55 L62 68 L50 61 L38 68 L41 55 L31 46 L44 44 Z" fill="${P.a}"/>
+<path d="M40 30 L60 70 M60 30 L40 70" stroke="${P.w}" stroke-width="1.2" opacity=".35"/>
+<rect x="20" y="90" width="60" height="3" fill="${P.a}"/>`),
+// 12 earthquake
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<path d="M0 62 H100" stroke="${P.a}" stroke-width="1.6"/>
+<g stroke="${P.r}" stroke-width="2" fill="none"><path d="M2 46 Q14 34 22 46 T42 46 T62 46 T82 46 T98 46"/><path d="M2 36 Q14 24 22 36 T42 36 T62 36 T82 36 T98 36" opacity=".55"/></g>
+<path d="M0 62 L18 62 L26 56 L34 70 L44 62 L100 62 V100 H0 Z" fill="${P.p}"/>
+<path d="M46 62 L50 78 L44 84 L52 100" stroke="${P.r}" stroke-width="2.4" fill="none"/>
+<circle cx="52" cy="62" r="4" fill="none" stroke="${P.a}" stroke-width="1.6"/>
+<g fill="${P.m}" opacity=".7"><rect x="66" y="80" width="14" height="12"/><rect x="82" y="76" width="12" height="16"/></g>`),
+// 13 spacecraft over earth
+svg(`<rect width="100" height="100" fill="${P.n}"/>
+<g fill="${P.w}"><circle cx="14" cy="14" r="1"/><circle cx="34" cy="8" r="1.2"/><circle cx="88" cy="16" r="1"/><circle cx="72" cy="8" r=".9"/><circle cx="24" cy="30" r=".9"/><circle cx="90" cy="34" r="1.1"/></g>
+<path d="M0 84 Q50 58 100 84 V100 H0 Z" fill="#22406e"/>
+<path d="M0 86 Q50 62 100 86" stroke="${P.a}" stroke-width="1.6" fill="none"/>
+<g transform="rotate(-18 56 46)">
+<rect x="40" y="38" width="34" height="16" rx="2" fill="${P.w}"/>
+<rect x="52" y="34" width="14" height="24" rx="2" fill="${P.p2}"/>
+<g fill="#2c5ea8"><rect x="20" y="40" width="18" height="12"/><rect x="76" y="40" width="18" height="12"/></g>
+<g stroke="${P.a}" stroke-width=".8"><path d="M20 46 H38 M76 46 H94"/></g>
+<circle cx="59" cy="46" r="4" fill="${P.a}"/>
+<path d="M52 58 L48 68 L56 62 Z" fill="${P.r}"/>
+</g>
+<circle cx="20" cy="72" r="3" fill="none" stroke="${P.m}"/>`)
+];
+
+/* ---------------- data ---------------- */
+const STORIES = [
+ {k:'UKRAINE · WAR', b:'4 KILLED', h:'Russian drone strikes Kyiv shopping mall, killing four',
+  d:'A daytime drone hit Kyiv’s Oasis mall minutes after an all-clear, setting the roof alight.',
+  w:'Third straight day of daytime strikes, right above a busy metro hub.', s:'Reuters · AP', st:'CONFIRMED', pin:[30.5,50.4]},
+ {k:'GLOBAL · CLIMATE', b:'+2.05°C', h:'November crosses 2°C heat mark for first time',
+  d:'Preliminary Copernicus data puts November 2.05°C above pre-industrial levels — a first.',
+  w:'One month is not the Paris average, but the margin keeps shrinking.', s:'AFP · The Guardian', st:'CONFIRMED', pin:[-30,20]},
+ {k:'INDIA · PARLIAMENT', b:'550 → 850', h:'India’s upper house backs bill to enlarge parliament',
+  d:'Rajya Sabha voted 177-65 to let the lower house grow to 850 seats before 2029.',
+  w:'State legislatures must still ratify for India’s growing population.', s:'The Hindu · DD News', st:'CONFIRMED', pin:[77.2,28.6]},
+ {k:'US · ECONOMY', b:'SINCE 1969', h:'US jobless claims fall to lowest since 1969',
+  d:'Weekly filings fell to 181,000 — a surprisingly tight labour market.',
+  w:'Fewest claims since May 1969 signal few layoffs despite slow hiring.', s:'US Labor · Bus. Times', st:'OFFICIAL', pin:[-77,38.9]},
+ {k:'EUROPE · DIPLOMACY', b:'8 STEPS', h:'EU ministers agree to curb Russian visas',
+  d:'Eight steps cut non-essential Russian travel across Europe to a minimum.',
+  w:'Tightens pressure on Moscow without reaching for a full visa ban.', s:'EU Council · Kyiv Ind.', st:'OFFICIAL', pin:[4.4,50.8]},
+ {k:'US · TECH', b:'CHINA CHIPS', h:'US Senate questions Nvidia chief on chips',
+  d:'Huang vowed a probe into China chip diversion and warned blunt bans aid rivals.',
+  w:'Washington weighs export rules that could reshape the AI supply chain.', s:'US Senate · Wash. Post', st:'OFFICIAL', pin:[-95,33]},
+ {k:'GAZA · HUMANITARIAN', b:'4,902 FAMILIES', h:'Winter storm floods Gaza tent camps',
+  d:'Heavy rain swamped displaced shelters, hitting 4,902 families across the strip.',
+  w:'Winter weather compounds a shelter crisis already short of tents.', s:'Anadolu · Save the Children', st:'REPORTED', pin:[34.4,31.5]},
+ {k:'NEPAL · DISASTER', b:'3,915 DEAD', h:'Nepal lists 3,915 flood missing as dead',
+  d:'Officials classify 3,292 Nepalis and 623 foreigners from August glacier floods.',
+  w:'Clears the way for death certificates, insurance and family reparations.', s:'CNN · AP', st:'CONFIRMED', pin:[92,24]},
+ {k:'CHINA · N. KOREA', b:'VISIT ENDS', h:'Kim Jong Un wraps three-day China visit',
+  d:'Toured Tianjin port and a smart factory before boarding his armoured train home.',
+  w:'First trip abroad in years signals deeper economic reliance on Beijing.', s:'AP · Korea Herald', st:'CONFIRMED', pin:[117.2,39.1]},
+ {k:'AFRICA · HUMANITARIAN', b:'1,725 FLED', h:'Rebels force 1,700+ to flee eastern DR Congo',
+  d:'At least 1,725 crossed from South Kivu into Burundi in 72 hours, the IRC says.',
+  w:'Fresh displacement strains camps and aid already stretched thin.', s:'IRC · ICRC', st:'REPORTED', pin:[28.8,-2.5]},
+ {k:'BRAZIL · POLITICS', b:'ENACTED', h:'Brazil enacts sweeping security amendment',
+  d:'Congress enacts unified national policing and tougher anti-gang laws.',
+  w:'Centralises security powers ahead of a charged election year.', s:'Wash. Post · Prensa Latina', st:'CONFIRMED', pin:[-47.9,-15.8]},
+ {k:'AUSTRALIA · DISASTER', b:'M5.3 QUAKE', h:'M5.3 quake shakes Queensland coast',
+  d:'A shallow offshore tremor off Mackay rattled 1,100 km of coast; no tsunami threat.',
+  w:'Rare east-coast quake tests warnings in a lightly prepared region.', s:'Geoscience Aust. · New Daily', st:'OFFICIAL', pin:[149.2,-21.1]},
+ {k:'SPACE · SCIENCE', b:'20:14 UTC', h:'NASA Europa Clipper completes Earth flyby',
+  d:'Passed about 3,200 km off Africa, calibrating nine instruments for Jupiter.',
+  w:'A gravity assist sets up the 2030 arrival at Europa’s ocean moon.', s:'NASA · Wash. Post', st:'OFFICIAL', pin:[-5,5]}
+];
+
+const NUMS = [
+ ['4','killed in Kyiv shopping-mall drone strike'],
+ ['+2.05<small>°C</small>','November global heat above pre-industrial'],
+   ['550<small style="font-size:17px;color:#fff">→</small>850','India lower-house seat cap backed by upper house'],
+ ['181,000','new US jobless filings, lowest since May 1969'],
+ ['4,902','displaced Gaza families hit by winter flooding'],
+ ['3,915','missing from Nepal floods now declared dead']
+];
+
+const ALSO = [
+ ['KYIV','Mall strike in Obolon kills 4','REUTERS',''],
+ ['US SENATE','Epstein files bill passes unanimously','ONETURN',''],
+ ['US NSA','AI finds threaten encryption','K. HERALD',''],
+ ['CLIMATE','WMO: El Niño to last through March','UN',''],
+ ['ITALY','Salvini: "Islamic hatred" top problem','AJ',''],
+ ['HORN','"97 killed" strike claim unverified','FACT-CHECK','CLAIM'],
+ ['BANGLADESH','ADB lends $350m for schools','ADB',''],
+ ['US DATA','Jobless claims 08:30, ISM 10:00 ET','TODAY',''],
+ ['KHARKIV','6 killed at a bus station','BBC',''],
+ ['YEMEN','Houthis claim 124 Saudi strikes','CLAIM','CLAIM'],
+ ['CAMBODIA','3 ships with N. Korean cargo seized','US DOC',''],
+ ['UN','UAE candidate puts Sudan first in SG race','AJ',''],
+ ['ETHIOPIA','Abiy’s Eritrea remark draws fire','ADDIS',''],
+ ['MEXICO','Baja California floods: evacuations','WIRES',''],
+ ['NVIDIA','Shares -2.4% premarket, $148.12','FINNHUB',''],
+ ['NEPAL','Plan to declare 3,915 missing dead','ANNAPUNA','']
+];
+
+const TIMELINE = [
+ ['08:30','US jobless claims 181,000'],
+ ['10:00','ISM data'],
+ ['14:00','Rajya Sabha passes India bill 177-65'],
+ ['15:00','Kyiv mall strike toll confirmed'],
+ ['20:14','Europa Clipper Earth flyby'],
+ ['23:00','Wall Street closes mixed']
+];
+
+const TICKER = 'KYIV MALL STRIKE KILLS 4 · NOVEMBER PASSES 2°C · INDIA BACKS 850 SEATS · US CLAIMS LOWEST SINCE 1969 · GAZA CAMPS FLOODED · NEPAL DEAD 3,915 · KIM ENDS CHINA VISIT';
+
+/* ---------------- render ---------------- */
+document.getElementById('ticker').innerHTML = TICKER;
+
+document.getElementById('numbers').innerHTML = NUMS.map(([n,l]) =>
+  `<div class="num"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+document.getElementById('grid').innerHTML = STORIES.map((s,i) => `
+  <article class="panel ${i<3?'large':'small'}">
+    <div class="art">${ART[i]}</div>
+    <div class="txt">
+      <div class="phead"><div class="kick">${String(i+1).padStart(2,'0')} · ${s.k}</div><div class="badge">${s.b}</div></div>
+      <h3>${s.h}</h3>
+      <p class="body">${s.d}</p>
+      <p class="why"><b>WHY IT MATTERS</b> ${s.w}</p>
+      <div class="meta"><span class="src">${s.s}</span><span class="pill ${s.st.toLowerCase()}">${s.st}</span></div>
+    </div>
+  </article>`).join('');
+
+document.getElementById('also').innerHTML = ALSO.map(([k,h,s,cl]) => `
+  <div class="aitem"><div class="row"><span class="k">${k}</span><span class="h">${h}</span></div>
+  <span class="s ${cl?'cl':''}">${cl?'● '+cl+' · ':''}${s}</span></div>`).join('');
+
+document.getElementById('timeline').innerHTML = TIMELINE.map(([t,d]) =>
+  `<div class="tl"><div class="t">${t}</div><div class="d">${d}</div></div>`).join('');
+
+/* ---------------- map ---------------- */
+const MW=326, MH=214, PAD=3.5;
+const SX=(MW-PAD*2)/360, SY=(MH-PAD*2)/180;
+const px = lon => PAD + (lon+180)*SX;
+const py = lat => PAD + (90-lat)*SY;
+const continents = `
+<path d="M12 25 L28 32 L50 36 L56 50 L63 58 L70 67 L75 70 L83 74 L88 75 L92 69 L90 61 L96 60 L99 65 L100 58 L105 55 L110 48 L114 45 L120 43 L125 38 L116 30 L102 28 L85 22 L70 21 L55 20 L40 20 L25 19 L15 22 Z"/>
+<path d="M118 22 L126 10 L140 8 L146 16 L140 26 L126 28 Z"/>
+<path d="M102 82 L108 80 L120 85 L130 90 L145 95 L142 105 L138 113 L132 118 L127 124 L122 128 L115 135 L110 142 L108 144 L110 135 L108 125 L105 115 L101 105 L99 95 L100 88 Z"/>
+<path d="M170 54 L171 47 L177 44 L180 40 L185 38 L188 32 L194 32 L197 36 L196 42 L201 45 L204 40 L208 36 L212 40 L210 46 L205 50 L200 48 L196 52 L190 52 L186 49 L180 50 L176 52 Z"/>
+<path d="M166 58 L170 54 L180 52 L192 51 L204 53 L213 56 L222 60 L228 66 L230 72 L226 82 L221 92 L214 102 L206 112 L199 122 L193 126 L188 118 L186 108 L181 100 L175 92 L169 82 L165 72 L163 64 Z"/>
+<path d="M212 54 L216 46 L220 38 L226 30 L236 24 L248 18 L262 16 L276 20 L290 18 L304 16 L318 22 L332 26 L342 32 L336 38 L328 36 L322 42 L316 46 L310 44 L304 50 L296 48 L290 54 L284 52 L280 58 L274 64 L270 60 L266 62 L262 56 L258 60 L255 70 L257 80 L252 86 L246 80 L244 70 L240 62 L234 56 L228 50 L222 52 L218 58 Z"/>
+<path d="M274 66 L282 62 L290 68 L284 76 L276 72 Z"/>
+<path d="M292 76 L306 74 L312 80 L300 84 Z"/>
+<path d="M296 104 L310 100 L324 104 L334 110 L332 120 L320 126 L306 128 L296 120 L292 112 Z"/>
+<path d="M228 100 L233 98 L237 108 L233 118 L228 112 Z"/>
+<path d="M318 40 L324 36 L328 44 L322 48 Z"/>
+<path d="M168 36 L172 32 L175 37 L171 41 L168 40 Z"/>
+<path d="M340 128 L346 124 L350 132 L344 136 Z"/>
+`;
+document.getElementById('map').innerHTML = `
+<svg viewBox="0 0 ${MW} ${MH}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${MW}" height="${MH}" fill="#0a1226" rx="2"/>
+  <g stroke="#1d2b52" stroke-width=".5" opacity=".9">
+    ${[60,30,0,-30].map(lat=>`<path d="M0 ${py(lat)} H${MW}"/>`).join('')}
+    ${[-120,-60,0,60,120].map(lon=>`<path d="M${px(lon)} 0 V${MH}"/>`).join('')}
+  </g>
+  <g transform="translate(${PAD},${PAD}) scale(${SX},${SY})" fill="#243a6b" stroke="#466299" stroke-width=".8">${continents}</g>
+  ${STORIES.map((s,i)=>{
+     const [plon,plat]=s.pin; const x=px(plon), y=py(plat);
+     return `<g><circle cx="${x}" cy="${y}" r="9" fill="#f6b544" opacity=".15"/>
+     <circle cx="${x}" cy="${y}" r="4.6" fill="#f6b544" stroke="#0d1530" stroke-width="1"/>
+     <text x="${x}" y="${y+2.1}" text-anchor="middle" font-family="Arial" font-size="6" font-weight="bold" fill="#0d1530">${i+1}</text></g>`;
+  }).join('')}
+  <text x="${MW-6}" y="${MH-5}" text-anchor="end" font-family="Arial" font-size="5" fill="#6d7ca3">EQUIRECTANGULAR · PINS = FEATURED STORIES</text>
+</svg>`;
+</script>
+</body>
+</html>
