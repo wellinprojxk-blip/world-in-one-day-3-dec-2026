@@ -7,10 +7,9 @@ inline as SVG editorial artwork — no photos, no external assets, no network.
 
 ## Bounties
 
-[![Rank](https://make.fun/badge/news-image-20261203/wellinprojxk-blip/world-in-one-day-3-dec-2026/rank.svg)](https://make.fun/badge/news-image-20261203/wellinprojxk-blip/world-in-one-day-3-dec-2026/rank.svg)
-[![Reward](https://make.fun/badge/news-image-20261203/wellinprojxk-blip/world-in-one-day-3-dec-2026/reward.svg)](https://make.fun/badge/news-image-20261203/wellinprojxk-blip/world-in-one-day-3-dec-2026/reward.svg)
-
-![Competition](https://make.fun/badge/competition/news-image-20261203.svg)
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/wellinprojxk-blip/world-in-one-day-3-dec-2026/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/wellinprojxk-blip/world-in-one-day-3-dec-2026/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
 ## Files
 
