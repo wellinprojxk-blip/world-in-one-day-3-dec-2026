@@ -29,47 +29,30 @@
   .edition{ margin-left:auto; text-align:right; font-size:6px; font-weight:800;
             letter-spacing:1.15px; color:#6c727b; line-height:1.55; }
   h1.mast{
-    font-size:74px; line-height:.9; letter-spacing:-2.7px; font-weight:800;
-    color:#0a0c10; margin:4px 0 5px;
+    font-size:71px; line-height:.9; letter-spacing:-2.6px; font-weight:800;
+    color:#0a0c10; margin:3px 0 4px;
   }
   .rule{ height:3px; background:var(--red); }
   .ticker{
-    margin-top:2px; background:var(--red); color:#fff; font-size:7.3px; font-weight:700;
-    letter-spacing:.7px; padding:3.5px 7px; white-space:nowrap; overflow:hidden;
+    margin-top:2px; background:#182640; color:#fff; font-size:8.4px; font-weight:700;
+    letter-spacing:.75px; padding:4.5px 8px; white-space:nowrap; overflow:hidden;
+    display:flex; align-items:baseline; gap:0;
   }
-  .ticker b{ font-weight:800; letter-spacing:1.55px; }
-  .ticker .sep{ opacity:.6; padding:0 3px; }
-
-  /* ---------------- REGION TICKER ---------------- */
-  .regions{
-    flex:0 0 auto; display:flex; align-items:stretch; margin-top:4px;
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    background:#f7f6f3;
-  }
-  .regions .lab{
-    flex:0 0 auto; display:flex; align-items:center; padding:0 7px;
-    font-size:6.2px; font-weight:800; letter-spacing:1.05px; color:#fff;
-    background:var(--line); text-transform:uppercase; line-height:1.15;
-  }
-  .regions .chips{ display:flex; flex:1 1 auto; }
-  .chip{
-    flex:1 1 auto; padding:3.5px 3px 3.5px 6px; border-right:1px solid #e4e1d9;
-    font-size:7px; font-weight:700; letter-spacing:.55px; color:#2b3038; white-space:nowrap;
-  }
-  .chip:last-child{ border-right:0; }
-  .chip b{ color:var(--red); font-size:8.4px; }
+  .ticker .tk{ display:inline-flex; align-items:baseline; gap:3px; }
+  .ticker .tn{ font-weight:800; color:#ffb43a; font-size:7.6px; letter-spacing:.4px; }
+  .ticker .sep{ color:#7f8ca3; padding:0 4.5px; font-weight:400; }
 
   /* ---------------- LEAD PANELS ---------------- */
   .leads{
     flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr);
-    gap:6px; margin-top:5px;
+    gap:6px; margin-top:4px;
   }
   .lead{
     display:flex; flex-direction:column; min-width:0; overflow:hidden;
     background:#fff; border:1px solid #cfcac0;
   }
   .lart{
-    flex:0 0 auto; height:104px; overflow:hidden; background:#dceffa;
+    flex:0 0 auto; height:96px; overflow:hidden; background:#dceffa;
     border-bottom:1px solid #cfcac0;
   }
   .lart svg,.sart svg{ display:block; width:100%; height:100%; }
@@ -111,14 +94,14 @@
   /* ---------------- SMALL PANELS ---------------- */
   .smalls{
     flex:0 0 auto; display:grid; grid-template-columns:repeat(5,1fr);
-    gap:5px; margin-top:5px;
+    gap:5px; margin-top:4px;
   }
   .sp{
     display:flex; flex-direction:column; min-width:0; overflow:hidden;
     background:#fff; border:1px solid #cfcac0;
   }
   .sart{
-    flex:0 0 auto; height:56px; overflow:hidden; background:#dceffa;
+    flex:0 0 auto; height:42px; overflow:hidden; background:#dceffa;
     border-bottom:1px solid #cfcac0;
   }
   .sbanner{
@@ -126,7 +109,7 @@
     letter-spacing:.1px; line-height:1; padding:3px 5px 2.8px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  .stxt{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:3px 5px 4px; }
+  .stxt{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:2.5px 5px 3px; }
   .sp h3{
     font-family:Georgia,"Times New Roman","DejaVu Serif",serif;
     font-size:9.3px; line-height:1.04; letter-spacing:-.25px; color:#0a0c10;
@@ -134,19 +117,19 @@
     -webkit-box-orient:vertical; overflow:hidden;
   }
   .sp .body{
-    font-size:6.2px; line-height:1.2; margin-top:2px; display:block;
+    font-size:7.1px; line-height:1.2; margin-top:2px; display:block;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .why{
     margin-top:2px; padding-top:2px; border-top:1px solid #e4e0d6;
-    font-size:5.7px; line-height:1.17; color:#2b3038;
+    font-size:6.7px; line-height:1.18; color:#2b3038;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
   }
-  .why b{ display:block; font-size:4.7px; letter-spacing:.5px; color:var(--red); margin-bottom:.4px; }
+  .why b{ display:block; font-size:5.1px; letter-spacing:.5px; color:var(--red); margin-bottom:.4px; }
 
   /* ---------------- NUMBERS STRIP ---------------- */
   .numbers{
-    flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr); margin-top:6px;
+    flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr); margin-top:5px;
     border-top:2px solid var(--line); border-bottom:1px solid var(--hair);
   }
   .num{
@@ -161,12 +144,12 @@
   .num span{ flex:1 1 auto; font-size:9px; line-height:1.22; color:#2a3038; letter-spacing:.1px; }
 
   /* ---------------- ALSO ON ---------------- */
-  .also-sec{ flex:0 0 auto; margin-top:6px; border-top:3px solid var(--line); padding-top:3px; }
+  .also-sec{ flex:0 0 auto; margin-top:5px; border-top:3px solid var(--line); padding-top:3px; }
   .sechead{ display:flex; align-items:baseline; gap:6px; }
   .sechead h2{ font-size:10.6px; font-weight:800; letter-spacing:1.5px; }
   .sechead span{ margin-left:auto; font-size:6.9px; font-weight:800; letter-spacing:.85px; color:var(--red); }
   .also{ display:grid; grid-template-columns:repeat(4,1fr); gap:0 11px; margin-top:1px; }
-  .aitem{ padding:2.8px 0 2.7px; border-bottom:1px solid #e9e6dd; }
+  .aitem{ padding:2px 0 2px; border-bottom:1px solid #e9e6dd; }
   .arow{ display:flex; align-items:baseline; gap:3.5px; }
   .no{
     flex:0 0 auto; font-size:7.4px; font-weight:800; color:#fff; background:var(--dark);
@@ -185,7 +168,7 @@
   /* ---------------- BOTTOM ROW ---------------- */
   .lower{
     flex:1 1 auto; min-height:0; display:grid;
-    grid-template-columns:426px 1fr 292px; gap:6px; margin-top:6px;
+    grid-template-columns:478px 1fr 274px; gap:6px; margin-top:5px;
   }
   .card{
     position:relative; overflow:hidden; background:#fff; border:1px solid #cfcac0;
@@ -199,16 +182,16 @@
   .cardhead h2{ font-size:8.2px; font-weight:800; letter-spacing:1.3px; }
   .cardhead span{ margin-left:auto; font-size:5.6px; letter-spacing:.6px; color:var(--red); font-weight:800; }
   .maprow{ flex:1 1 auto; min-height:0; display:flex; gap:5px; margin-top:2px; }
-  .mapwrap{ flex:0 0 auto; width:238px; }
+  .mapwrap{ flex:0 0 auto; width:318px; display:flex; align-items:center; }
   .mapwrap svg{ display:block; width:100%; height:auto; }
   .pinleg{
     flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:space-between;
-    padding:1px 0 1px 5px; border-left:1px solid var(--hair);
+    padding:1px 0 1px 6px; border-left:1px solid var(--hair);
   }
-  .pinleg .pt{ display:flex; align-items:baseline; gap:3px; font-size:6.5px; line-height:1.1; color:#2a2f37; white-space:nowrap; overflow:hidden; }
+  .pinleg .pt{ display:flex; align-items:center; gap:3.5px; font-size:7.1px; line-height:1.1; color:#2a2f37; white-space:nowrap; overflow:hidden; }
   .pinleg .pt b{
-    flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:#e0a020;
-    color:#241a05; font-size:5.9px; line-height:10px; text-align:center; font-weight:800;
+    flex:0 0 auto; width:11px; height:11px; border-radius:50%; background:#e0a020;
+    color:#241a05; font-size:6.4px; line-height:11px; text-align:center; font-weight:800;
   }
   .pinleg .pt span{ overflow:hidden; text-overflow:ellipsis; letter-spacing:.1px; }
   .mapfoot{
@@ -224,13 +207,14 @@
   .tld{ flex:1 1 auto; min-width:0; font-size:6.6px; line-height:1.15; color:#333942; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   .dlist{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:space-between; margin-top:1px; }
-  .ditem{ display:flex; gap:4px; border-bottom:1px solid #ece8df; padding:2.3px 0; }
+  .cardhead.dhead h2{ font-size:7.7px; letter-spacing:.75px; }
+  .ditem{ display:flex; gap:4px; border-bottom:1px solid #ece8df; padding:2.6px 0; }
   .ditem:last-child{ border-bottom:0; }
-  .ditem b{ flex:0 0 auto; font-size:5.6px; font-weight:800; letter-spacing:.3px; color:#a01a14; width:26px; }
-  .ditem span{ flex:1 1 auto; min-width:0; font-size:6.1px; line-height:1.18; color:#333942; }
+  .ditem b{ flex:0 0 auto; font-size:5.1px; font-weight:700; letter-spacing:.3px; color:#9499a1; width:24px; padding-top:.3px; }
+  .ditem span{ flex:1 1 auto; min-width:0; font-size:6.3px; line-height:1.2; color:#333942; }
 
   /* ---------------- FOOTER ---------------- */
-  footer{ flex:0 0 auto; margin-top:4px; border-top:2px solid var(--line); padding-top:3px; }
+  footer{ flex:0 0 auto; margin-top:3px; border-top:2px solid var(--line); padding-top:3px; }
   .flegend{ display:flex; align-items:center; gap:13px; }
   .fli{ display:flex; align-items:center; gap:3px; font-size:5.5px; color:#3c424a; white-space:nowrap; }
   .fli b{ font-size:5.4px; letter-spacing:.55px; color:#121418; font-weight:800; }
@@ -254,11 +238,6 @@
   <div class="rule"></div>
   <div class="ticker" id="ticker"></div>
 </header>
-
-<section class="regions">
-  <div class="lab">REGIONS<br>ON THE DAY</div>
-  <div class="chips" id="regions"></div>
-</section>
 
 <main class="leads" id="leads"></main>
 
@@ -285,7 +264,7 @@
     <div class="tlist" id="tlist"></div>
   </div>
   <div class="card">
-    <div class="cardhead"><h2>DATE CHECK</h2><span>LEFT OUT ON PURPOSE</span></div>
+    <div class="cardhead dhead"><h2>DATE CHECK — NOT THURSDAY’S NEWS</h2></div>
     <div class="dlist" id="dlist"></div>
   </div>
 </section>
@@ -304,7 +283,11 @@
 <script>
 /* ============ ARTWORK — rich drawn scenes, saturated colour, wide 320×160 ============ */
 /* ---- rich scene helpers: wide 320×160, saturated palettes ---- */
-const art = inner => `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+let artSeq = 0;
+const art = inner => {
+  const id = 'depth' + (artSeq++);
+  return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081226" stop-opacity=".26"/><stop offset=".34" stop-color="#081226" stop-opacity=".07"/><stop offset=".58" stop-color="#081226" stop-opacity="0"/></linearGradient></defs>${inner}<rect width="320" height="160" fill="url(#${id})"/></svg>`;
+};
 const sky = (id, a, b, c) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="${c ? '.5' : '1'}" stop-color="${b}"/>${c ? `<stop offset="1" stop-color="${c}"/>` : ''}</linearGradient></defs>`;
 const cloud = (x, y, s = 1, o = .95, c = '#ffffff') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" opacity="${o}"><ellipse rx="26" ry="8.5"/><ellipse cx="17" cy="-7" rx="16" ry="8"/><ellipse cx="-18" cy="-5" rx="15" ry="7"/><ellipse cx="1" cy="-11" rx="11" ry="7"/></g>`;
 const sun = (x, y, r = 13) => `<circle cx="${x}" cy="${y}" r="${r * 3.2}" fill="#ffb545" opacity=".2"/><circle cx="${x}" cy="${y}" r="${r * 2}" fill="#ffd166" opacity=".34"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe066"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="#fff8d0"/>`;
@@ -463,6 +446,7 @@ ${cloud(248,40,1,.95)}${cloud(214,58,.62,.8)}${cloud(96,40,.5,.6)}
   <rect x="100" y="106" width="120" height="6" fill="#e9dcc0" stroke="#b79c6a" stroke-width=".8"/>
   <rect x="94" y="112" width="132" height="5" fill="#ded0b2" stroke="#b79c6a" stroke-width=".8"/>
 </g>
+<ellipse cx="160" cy="119" rx="72" ry="4.8" fill="#31441f" opacity=".38"/>
 <g fill="#1d4a2c"><circle cx="26" cy="104" r="12"/><circle cx="44" cy="108" r="9"/><circle cx="286" cy="106" r="11"/><circle cx="302" cy="102" r="9"/><rect x="24" y="112" width="3" height="10"/><rect x="285" y="114" width="3" height="10"/></g>
 <g fill="#0d1b2e" opacity=".92">
   <circle cx="40" cy="118" r="3"/><circle cx="54" cy="116" r="3"/><circle cx="68" cy="119" r="3"/><circle cx="82" cy="116" r="3"/><circle cx="96" cy="119" r="3"/><circle cx="110" cy="117" r="3"/><circle cx="238" cy="118" r="3"/><circle cx="252" cy="116" r="3"/><circle cx="266" cy="119" r="3"/><circle cx="280" cy="116" r="3"/><circle cx="294" cy="119" r="3"/><circle cx="308" cy="117" r="3"/>
@@ -583,6 +567,7 @@ art(`${sky('s6','#a6dcf5','#f1fcff')}
 <rect width="320" height="160" fill="url(#s6)"/>
 ${sun(280,24,11)}${cloud(36,22,.9,.95)}${cloud(198,32,.65,.8)}
 <rect y="126" width="320" height="34" fill="#e2e8ea"/>
+<ellipse cx="162" cy="126" rx="60" ry="4" fill="#9aa4aa" opacity=".7"/>
 <path d="M0 126 H320" stroke="#b8c0c4" stroke-width="1.4"/>
 <g fill="#f6f8f9" stroke="#b6bfc4" stroke-width="1"><rect x="16" y="76" width="9" height="50"/><rect x="31" y="76" width="9" height="50"/><rect x="46" y="76" width="9" height="50"/><rect x="61" y="76" width="9" height="50"/><rect x="76" y="76" width="9" height="50"/></g>
 <rect x="12" y="70" width="78" height="7" fill="#eef1f2" stroke="#b6bfc4"/>
@@ -608,6 +593,7 @@ art(`${sky('s7','#9fb3c6','#e9eff4')}
 </g>
 <rect y="104" width="320" height="20" fill="#dcc99e"/>
 <path d="M0 104 H320" stroke="#c2ad80" stroke-width="1.4"/>
+<g fill="#8a7448" opacity=".42"><ellipse cx="40" cy="108" rx="22" ry="3"/><ellipse cx="82" cy="108" rx="22" ry="3"/><ellipse cx="124" cy="108" rx="22" ry="3"/><ellipse cx="166" cy="108" rx="22" ry="3"/></g>
 <g stroke="#bab39f" stroke-width="1.2" fill="#fbf8ef"><path d="M20 108 L40 80 L60 108 Z"/><path d="M62 108 L82 76 L102 108 Z"/><path d="M104 108 L124 82 L144 108 Z"/><path d="M146 108 L166 78 L186 108 Z"/></g>
 <g stroke="#cfc8b4" stroke-width="1.2"><path d="M40 108 V88 M82 108 V84 M124 108 V90 M166 108 V86"/></g>
 <path d="M62 108 L82 76 L102 108" fill="none" stroke="#2f74a8" stroke-width="2.2"/>
@@ -646,6 +632,7 @@ ${sun(22,24,11)}${cloud(66,20,.9,.95)}${cloud(240,26,.75,.85)}
 <path d="M0 108 Q40 78 82 100 Q120 118 158 96 Q196 76 236 98 Q276 116 320 96 V146 H0 Z" fill="#71ab5e"/>
 <rect y="122" width="320" height="6" fill="#b9a894"/>
 <rect y="132" width="320" height="4" fill="#a2968a"/>
+<ellipse cx="154" cy="122" rx="152" ry="4.6" fill="#26351c" opacity=".4"/>
 <g transform="translate(6,58)">
   <rect x="0" y="0" width="296" height="62" rx="7" fill="#2d6a4d"/>
   <rect x="0" y="0" width="296" height="13" rx="7" fill="#438d68"/>
@@ -692,6 +679,7 @@ art(`${sky('s11','#b4e7f7','#f5feff')}
 ${sun(284,24,11)}${cloud(40,22,.95,.95)}${cloud(196,34,.65,.8)}
 <rect y="124" width="320" height="36" fill="#8fc07a"/>
 <path d="M0 124 H320" stroke="#6ea25a" stroke-width="1.6"/>
+<ellipse cx="162" cy="125" rx="62" ry="3.8" fill="#3d5829" opacity=".36"/>
 <rect x="96" y="78" width="12" height="46" fill="#eef3f4"/><rect x="112" y="78" width="12" height="46" fill="#eef3f4"/>
 <rect x="92" y="72" width="20" height="6" fill="#d7e4ea"/><rect x="108" y="72" width="20" height="6" fill="#d7e4ea"/>
 <path d="M124 124 A26 18 0 0 1 176 124 Z" fill="#f2f6f7" stroke="#c3d2d9" stroke-width="1.2"/>
@@ -720,6 +708,7 @@ ${sun(270,24,11)}${cloud(44,20,.95,.95)}${cloud(188,32,.6,.8)}
 <path d="M0 124 Q18 118 36 124 T72 124 T108 124 T144 124 T180 124 T216 124 T252 124 T288 124"/>
 <path d="M6 138 Q24 132 42 138 T78 138 T114 138 T150 138 T186 138 T222 138 T258 138"/>
 </g>
+<ellipse cx="226" cy="110" rx="34" ry="4" fill="#1a5d70" opacity=".42"/>
 <g transform="translate(198,66) rotate(-7)">
 <rect x="0" y="0" width="56" height="42" fill="#fbf6ea" stroke="#c9bfa8" stroke-width="1.2"/>
 <path d="M-5 0 L28 -18 L61 0 Z" fill="#c94b3b"/>
@@ -815,11 +804,6 @@ const STORIES = [
   w:'A gravity assist sets up the 2030 arrival at Europa.', s:'NASA · Wash. Post', st:'OFFICIAL', pin:[-14,2], place:'Atlantic off Africa'}
 ];
 
-const REGIONS = [
- ['EUROPE',7],['N. AMERICA',7],['MIDDLE EAST',6],['SOUTH ASIA',4],['EAST ASIA',2],
- ['SE ASIA',2],['AFRICA',4],['LATIN AMERICA',4],['OCEANIA',1],['WORLD',4]
-];
-
 const NUMBERS = [
  ['4','killed in Kyiv mall strike'],
  ['+2.05°C','November heat above pre-industrial'],
@@ -876,15 +860,13 @@ const ALSO = [
  ['OIL','Brent crude falls 2.5% to $92.94 on US supply','RIGZONE']
 ];
 
-const TICKER = 'KYIV MALL STRIKE KILLS 4 · NOVEMBER PASSES 2°C · INDIA BACKS 850 SEATS · US CLAIMS LOWEST SINCE 1969 · GAZA CAMPS FLOODED · NEPAL DEAD 3,915 · KIM ENDS CHINA VISIT · EUROPA CLIPPER FLYBY';
+const TICKER = ['KYIV MALL STRIKE KILLS 4','NOVEMBER PASSES 2°C','INDIA BACKS 850 SEATS'];
 
 /* ============ RENDER ============ */
 const $ = id => document.getElementById(id);
 
-$('ticker').innerHTML = `<b>TOP STORIES</b><span class="sep">|</span>` +
-  TICKER.split(' · ').join(' <span class="sep">·</span> ');
-
-$('regions').innerHTML = REGIONS.map(([n,c]) => `<div class="chip">${n} <b>${c}</b></div>`).join('');
+$('ticker').innerHTML = TICKER.map((t,i) =>
+  `<span class="tk"><span class="tn">${String(i+1).padStart(2,'0')}</span>${t}</span>`).join('<span class="sep">·</span>');
 
 $('leads').innerHTML = STORIES.slice(0,3).map((s,i) => `
   <article class="lead">
@@ -925,7 +907,7 @@ $('dlist').innerHTML = DATECHECK.map(([d,t]) => `
   <div class="ditem"><b>${d}</b><span>${t}</span></div>`).join('');
 
 /* ============ MAP ============ */
-const MW=326, MH=214, PAD=4;
+const MW=380, MH=165, PAD=4;
 const SX=(MW-PAD*2)/366, SY=(MH-PAD*2)/172;
 const px = lon => PAD + (lon+180)*SX;
 const py = lat => PAD + (86-lat)*SY;
